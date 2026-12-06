@@ -1,0 +1,42 @@
+name: Diagnosticar EPG
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/diagnosticar-epg.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import urllib.request,gzip,xml.etree.ElementTree as ET,re
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as r:
+                  b=r.read(30000000)
+                  print('HTTP',r.status,r.geturl(),r.headers.get('Content-Type'),len(b))
+                  return gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b
+          s=get('https://www.tdtchannels.com/lists/tv.m3u8').decode('utf-8-sig')
+          local=open('tv.m3u8',encoding='utf-8').read()
+          print('ORIGINAL CABECERA',s.splitlines()[0])
+          print('LOCAL CABECERA',local.splitlines()[0])
+          url='https://www.tdtchannels.com/epg/TV.xml.gz'
+          root=ET.fromstring(get(url))
+          ids={x.attrib['id'] for x in root.findall('channel')}
+          prog={x.attrib['channel'] for x in root.findall('programme')}
+          print('EPG CANALES',len(ids),'CON PROGRAMAS',len(prog))
+          def entries(t):
+              return [(l.split(',',1)[-1],re.search(r'tvg-id="([^"]*)"',l).group(1) if re.search(r'tvg-id="([^"]*)"',l) else '') for l in t.splitlines() if l.startswith('#EXTINF')]
+          orig=entries(s)
+          ours=entries(local)
+          print('ORIGINAL EJEMPLOS',repr(orig[:20]))
+          print('ORIGINAL COINCIDEN',sum(i in ids for n,i in orig))
+          print('LOCAL COINCIDEN',sum(i in ids for n,i in ours),'CON PROGRAMAS',sum(i in prog for n,i in ours))
+          print('LOCAL EJEMPLOS',repr([(n,i,i in prog) for n,i in ours[:35]]))
+          for l in s.splitlines():
+              if l.startswith('#EXTINF') and re.search(r',(?:La 1|La 2|Canal Sur Andalucía|Telemadrid)$',l): print('ORIGINAL META',l)
+          PY
