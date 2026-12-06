@@ -22,7 +22,8 @@ jobs:
                   return gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b
           s=get('https://www.tdtchannels.com/lists/tv.m3u8').decode('utf-8-sig')
           local=open('tv.m3u8',encoding='utf-8').read()
-          print('ORIGINAL CABECERA',s.splitlines()[0])
+          print('ORIGINAL CABECERA',repr(s.splitlines()[:8]))
+          print('ORIGINAL EPG TAGS',repr([l for l in s.splitlines() if 'url-tvg' in l.lower() or 'x-tvg-url' in l.lower() or 'epg' in l.lower()][:12]))
           print('LOCAL CABECERA',local.splitlines()[0])
           url='https://www.tdtchannels.com/epg/TV.xml.gz'
           root=ET.fromstring(get(url))
