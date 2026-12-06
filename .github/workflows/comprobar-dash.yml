@@ -1,0 +1,38 @@
+name: Comprobar emisiones DASH
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/comprobar-dash.yml'
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Comprobar decodificación de vídeo
+        run: |
+          python3 - <<'PY'
+          import subprocess, concurrent.futures, urllib.request, shutil
+          items={'Antena 3':'a3','Telecinco':'t5','Cuatro':'cuatro','laSexta':'la6','Nova':'nova','Neox':'neox','Divinity':'dvnty','FDF':'fdf','Atreseries':'a3s','Mega':'mega','Energy':'energy','Be Mad':'bmad','Boing':'boing'}
+          if not shutil.which('ffmpeg'):
+              subprocess.run(['sudo','apt-get','update'],check=True)
+              subprocess.run(['sudo','apt-get','install','-y','ffmpeg'],check=True)
+          def check(item):
+              name,code=item
+              url='https://cdn.jsdelivr.net/gh/FreakinGuns/listacanalestdtiptv@main/manifests/'+code+'.mpd'
+              try:
+                  with urllib.request.urlopen(url,timeout=8) as r:
+                      manifest=r.read(100000)
+                  if b'ContentProtection' in manifest or b'default_KID' in manifest:
+                      return name,'PROTEGIDO; NO PROBADO'
+                  p=subprocess.run(['ffmpeg','-hide_banner','-v','error','-nostdin','-rw_timeout','8000000','-i',url,'-map','0:v:0','-frames:v','2','-f','framemd5','-'],capture_output=True,text=True,timeout=25)
+                  frames=[l for l in p.stdout.splitlines() if l.strip() and not l.startswith('#')]
+                  return name,('VIDEO DECODIFICADO '+str(len(frames))+' frames' if p.returncode==0 and len(frames)>=2 else 'ERROR '+p.stderr[-350:].replace('\n',' '))
+              except Exception as e:
+                  return name,'ERROR '+str(e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
+              for row in pool.map(check,items.items()):
+                  print('RESULTADO | '+' | '.join(row),flush=True)
+          PY
