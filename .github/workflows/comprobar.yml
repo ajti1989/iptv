@@ -37,7 +37,11 @@ jobs:
                   if not data.lstrip().startswith(b'#EXTM3U'): return name,'VARIANTE NO HLS',status
                   if not any(l.startswith('#EXTINF:') for l in lines): return name,'SIN SEGMENTOS',status
                   if any(l.startswith('#EXT-X-KEY') and 'METHOD=NONE' not in l for l in lines): return name,'HLS CON CIFRADO; NO PROBADO',status
-                  return name,'HLS CON SEGMENTOS',status
+                  seg=next((l.strip() for l in lines if l.strip() and not l.startswith('#')),None)
+                  if not seg: return name,'SIN URL DE SEGMENTO',status
+                  sc,sbase,sdata=fetch(urljoin(base,seg))
+                  if len(sdata)<188 or sdata.lstrip().startswith((b'<',b'{')): return name,'SEGMENTO NO VALIDO',sc
+                  return name,'SEGMENTO DESCARGADO',sc,len(sdata)
               except urllib.error.HTTPError as e:
                   return name,'HTTP',e.code
               except Exception as e:
