@@ -1,4 +1,5 @@
-#EXTM3U url-tvg="https://www.tdtchannels.com/epg/TV.xml.gz" x-tvg-url="https://www.tdtchannels.com/epg/TV.xml.gz"
+#EXTM3U @LaQuay https://github.com/LaQuay/TDTChannels
+#EXTM3U url-tvg="https://www.tdtchannels.com/epg/TV.xml.gz"
 #EXTINF:-1 tvg-id="La1.TV" tvg-name="La 1" group-title="Nacionales",La 1
 https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8
 #EXTINF:-1 tvg-id="La2.TV" tvg-name="La 2" group-title="Nacionales",La 2
