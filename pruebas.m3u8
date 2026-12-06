@@ -17,3 +17,49 @@ https://limited38.todostreaming.es/live/101tv-web101tv.m3u8
 https://limited38.todostreaming.es/live/101tv-AntequeraHD.m3u8
 #EXTINF:-1 group-title="Pruebas",101TV Costa del Sol - alternativa
 https://limited11.todostreaming.es/live/benalmadena-livestream.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Antena 3 - A
+https://livestartover-i.akamaized.net/antena3/master.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Cuatro - A
+https://linear02-i.akamaihd.net/hls/live/837811/cuatro/01.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Telecinco - A
+https://linear01-i.akamaihd.net/hls/live/837810/telecinco/01.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",La Sexta - A
+https://livestartover.atresmedia.com/lasexta/master.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Neox - A
+https://livestartover.atresmedia.com/geoneox/master.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Nova - A
+https://livestartover.atresmedia.com/geonova/master.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Mega - A
+https://livestartover-i.akamaized.net/geomega/master.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",FDF - A
+https://linear02-i.akamaihd.net/hls/live/837813/fdf/01.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Atreseries - A
+https://livestartover-i.akamaized.net/geoa3series/master.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Energy - A
+https://linear02-i.akamaihd.net/hls/live/837816/energy/01.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Be Mad - A
+https://linear02-i.akamaihd.net/hls/live/837815/bemad/01.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Antena 3 - B
+https://livestartover.atresmedia.com/antena3/master.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Antena 3 - C
+https://atresplayerp-i.akamaized.net/antena3mpp/bitrate_3.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",laSexta - B
+https://atresplayerp-i.akamaized.net/lasextampp/bitrate_3.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Neox - B
+https://atresplayers-i.akamaized.net/geoneoxmpp/bitrate_3.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Nova - B
+https://atresplayers-i.akamaized.net/geonovampp/bitrate_3.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Mega - B
+https://atresplayers-i.akamaized.net/geomegampp/bitrate_3.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Telecinco - B
+https://telecinco-mediaset-esp-live.secure.footprint.net/mediaset/telecinco/stream2/streamPlaylist.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Cuatro - B
+https://cuatro-mediaset-esp-live.secure.footprint.net/mediaset/cuatro/stream2/streamPlaylist.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Be Mad - B
+https://mdslivehlsb-i.akamaihd.net/hls/live/623615/bemad/bitrate_4.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Divinity - A
+https://mdslivehls-i.akamaihd.net/hls/live/571648/divinity/bitrate_1.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Energy - B
+https://mdslivehls-i.akamaihd.net/hls/live/571649/energy/bitrate_1.m3u8
+#EXTINF:-1 group-title="Pruebas privadas",Boing - A
+https://mdslivehls-i.akamaihd.net/hls/live/571647/boing/bitrate_1.m3u8
